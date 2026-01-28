@@ -145,6 +145,24 @@
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .note-event-time {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .note-tags {
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .note-tag {
+            margin-right: 5px;
         }
 
         .note-date {
@@ -453,6 +471,19 @@
                          data-note-id="${note.id}" onclick="noteTaker.selectNote(${note.id})">
                         <div class="note-title">${this.escapeHtml(note.title || 'Untitled')}</div>
                         <div class="note-preview">${this.escapeHtml(note.content || 'No content')}</div>
+                        
+                        ${note.event_start_date ? `
+                        <div class="note-event-time">
+                            Today • ${this.formatEventDate(note.event_start_date)}
+                        </div>` : ''}
+                        
+                        ${note.tags && note.tags.length > 0 ? `
+                        <div class="note-tags">
+                            ${(Array.isArray(note.tags) ? note.tags : [note.tags]).map(tag => 
+                                `<span class="note-tag">#${this.escapeHtml(tag)}</span>`
+                            ).join(' ')}
+                        </div>` : ''}
+
                         <div class="note-date">${this.formatDate(note.updated_at)}</div>
                     </div>
                 `).join('');
@@ -676,6 +707,17 @@
                 } else {
                     return date.toLocaleDateString();
                 }
+            }
+
+            formatEventDate(dateString) {
+                 if(!dateString) return '';
+                 const date = new Date(dateString);
+                 // Format: YYYY-MM-DD HH:MM
+                 return date.getFullYear() + '-' + 
+                        String(date.getMonth() + 1).padStart(2, '0') + '-' + 
+                        String(date.getDate()).padStart(2, '0') + ' ' + 
+                        String(date.getHours()).padStart(2, '0') + ':' + 
+                        String(date.getMinutes()).padStart(2, '0');
             }
         }
 
