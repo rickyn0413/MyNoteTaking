@@ -1,5 +1,7 @@
 from flask import Blueprint, jsonify, request
 from src.models.note import Note, db
+import json
+from datetime import datetime
 
 note_bp = Blueprint('note', __name__)
 
@@ -17,7 +19,48 @@ def create_note():
         if not data or 'title' not in data or 'content' not in data:
             return jsonify({'error': 'Title and content are required'}), 400
         
-        note = Note(title=data['title'], content=data['content'])
+        # Process tags
+        tags_json = None
+        tags_input = data.get('tags')
+        if tags_input is not None:
+            if isinstance(tags_input, list):
+                tags_json = json.dumps(tags_input)
+            elif isinstance(tags_input, str):
+                try:
+                    parsed = json.loads(tags_input)
+                    if isinstance(parsed, list):
+                        tags_json = tags_input
+                    else:
+                        tags_json = json.dumps([str(parsed)])
+                except (json.JSONDecodeError, TypeError):
+                    tags_list = [t.strip() for t in tags_input.split(',') if t.strip()]
+                    tags_json = json.dumps(tags_list)
+        
+        # Process dates
+        event_start_date = None
+        if data.get('event_start_date'):
+            try:
+                event_start_date = datetime.fromisoformat(data['event_start_date'])
+            except ValueError:
+                pass
+                
+        event_end_date = None
+        if data.get('event_end_date'):
+            try:
+                event_end_date = datetime.fromisoformat(data['event_end_date'])
+            except ValueError:
+                pass
+                
+        if event_start_date and event_end_date and event_end_date < event_start_date:
+             return jsonify({'error': 'Event end date must be after start date'}), 400
+
+        note = Note(
+            title=data['title'], 
+            content=data['content'],
+            tags=tags_json,
+            event_start_date=event_start_date,
+            event_end_date=event_end_date
+        )
         db.session.add(note)
         db.session.commit()
         return jsonify(note.to_dict()), 201
@@ -43,6 +86,43 @@ def update_note(note_id):
         
         note.title = data.get('title', note.title)
         note.content = data.get('content', note.content)
+
+        if 'tags' in data:
+            tags_input = data.get('tags')
+            tags_json = None
+            if tags_input is not None:
+                if isinstance(tags_input, list):
+                    tags_json = json.dumps(tags_input)
+                elif isinstance(tags_input, str):
+                    try:
+                        parsed = json.loads(tags_input)
+                        if isinstance(parsed, list):
+                            tags_json = tags_input
+                        else:
+                            tags_json = json.dumps([str(parsed)])
+                    except (json.JSONDecodeError, TypeError):
+                        tags_list = [t.strip() for t in tags_input.split(',') if t.strip()]
+                        tags_json = json.dumps(tags_list)
+            note.tags = tags_json
+
+        start_date = note.event_start_date
+        if 'event_start_date' in data:
+            try:
+                start_date = datetime.fromisoformat(data['event_start_date']) if data['event_start_date'] else None
+            except ValueError: pass
+
+        end_date = note.event_end_date
+        if 'event_end_date' in data:
+            try:
+                end_date = datetime.fromisoformat(data['event_end_date']) if data['event_end_date'] else None
+            except ValueError: pass
+
+        if start_date and end_date and end_date < start_date:
+             return jsonify({'error': 'Event end date must be after start date'}), 400
+
+        note.event_start_date = start_date
+        note.event_end_date = end_date
+
         db.session.commit()
         return jsonify(note.to_dict())
     except Exception as e:

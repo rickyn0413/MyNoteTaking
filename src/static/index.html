@@ -361,6 +361,22 @@
                         <label class="form-label" for="noteContent">Content</label>
                         <textarea class="form-textarea" id="noteContent" placeholder="Start writing your note..."></textarea>
                     </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="noteTags">Tags</label>
+                        <input type="text" class="form-input" id="noteTags" placeholder="tag1, tag2 (comma separated)">
+                    </div>
+
+                    <div style="display: flex; gap: 20px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="noteEventStart">Event Start</label>
+                            <input type="datetime-local" class="form-input" id="noteEventStart">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="noteEventEnd">Event End</label>
+                            <input type="datetime-local" class="form-input" id="noteEventEnd">
+                        </div>
+                    </div>
                 </div>
 
                 <div class="empty-state" id="emptyState">
@@ -452,6 +468,17 @@
                 
                 document.getElementById('noteTitle').value = note.title || '';
                 document.getElementById('noteContent').value = note.content || '';
+                
+                // Populate tags and dates
+                let tagsStr = '';
+                if (note.tags) {
+                    tagsStr = Array.isArray(note.tags) ? note.tags.join(', ') : note.tags;
+                }
+                document.getElementById('noteTags').value = tagsStr;
+                
+                document.getElementById('noteEventStart').value = note.event_start_date ? note.event_start_date.substring(0, 16) : '';
+                document.getElementById('noteEventEnd').value = note.event_end_date ? note.event_end_date.substring(0, 16) : '';
+                
                 document.getElementById('editorTitle').textContent = note.title || 'Untitled Note';
             }
 
@@ -467,6 +494,10 @@
                 this.showEditor();
                 document.getElementById('noteTitle').value = '';
                 document.getElementById('noteContent').value = '';
+                document.getElementById('noteTags').value = '';
+                document.getElementById('noteEventStart').value = '';
+                document.getElementById('noteEventEnd').value = '';
+                
                 document.getElementById('editorTitle').textContent = 'New Note';
                 document.getElementById('noteTitle').focus();
                 
@@ -503,6 +534,9 @@
 
                 const title = document.getElementById('noteTitle').value.trim();
                 const content = document.getElementById('noteContent').value.trim();
+                const tags = document.getElementById('noteTags').value.trim();
+                const eventStart = document.getElementById('noteEventStart').value;
+                const eventEnd = document.getElementById('noteEventEnd').value;
 
                 if (!title && !content) {
                     if (!isAutoSave) {
@@ -514,7 +548,10 @@
                 try {
                     const noteData = {
                         title: title || 'Untitled',
-                        content: content
+                        content: content,
+                        tags: tags,
+                        event_start_date: eventStart || null,
+                        event_end_date: eventEnd || null
                     };
 
                     let response;
