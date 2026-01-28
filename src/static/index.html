@@ -186,6 +186,27 @@
         .editor-actions {
             display: flex;
             gap: 10px;
+            align-items: center;
+        }
+
+        .lang-select {
+            padding: 8px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 5px;
+            background: white;
+            transition: all 0.2s ease;
+        }
+
+        .lang-select:hover {
+            border-color: #667eea;
+        }
+
+        .lang-select:focus {
+            outline: none;
+            border-color: #667eea;
         }
 
         .btn {
@@ -196,6 +217,18 @@
             font-size: 14px;
             font-weight: 500;
             transition: all 0.2s ease;
+        }
+
+        .btn-translate {
+            background: #e2e8f0;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-translate:hover {
+            background: #cbd5e0;
         }
 
         .btn-save {
@@ -362,6 +395,16 @@
                 <div class="editor-header">
                     <h2 class="editor-title" id="editorTitle">Select a note to edit</h2>
                     <div class="editor-actions" id="editorActions" style="display: none;">
+                        <select class="lang-select" id="langSelect">
+                            <option value="Chinese">Chinese</option>
+                            <option value="English">English</option>
+                            <option value="Spanish">Spanish</option>
+                            <option value="French">French</option>
+                            <option value="German">German</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Korean">Korean</option>
+                        </select>
+                        <button class="btn btn-translate" id="translateBtn">🌐 Translate</button>
                         <button class="btn btn-save" id="saveBtn">💾 Save</button>
                         <button class="btn btn-delete" id="deleteBtn">🗑️ Delete</button>
                     </div>
@@ -423,6 +466,7 @@
                 document.getElementById('newNoteBtn').addEventListener('click', () => this.createNewNote());
                 document.getElementById('saveBtn').addEventListener('click', () => this.saveNote());
                 document.getElementById('deleteBtn').addEventListener('click', () => this.deleteNote());
+                document.getElementById('translateBtn').addEventListener('click', () => this.translateNote());
                 document.getElementById('searchBox').addEventListener('input', (e) => this.searchNotes(e.target.value));
                 
                 // Auto-save on content change (debounced)
@@ -647,6 +691,56 @@
                     this.showMessage('Note deleted successfully!', 'success');
                 } catch (error) {
                     this.showMessage(`Error deleting note: ${error.message}`, 'error');
+                }
+            }
+
+            async translateNote() {
+                const title = document.getElementById('noteTitle').value.trim();
+                const content = document.getElementById('noteContent').value.trim();
+                const targetLang = document.getElementById('langSelect').value;
+
+                if (!title && !content) {
+                    this.showMessage('Nothing to translate', 'error');
+                    return;
+                }
+
+                this.showMessage('Translating... This may take a moment.', 'loading');
+                const translateBtn = document.getElementById('translateBtn');
+                const originalText = translateBtn.innerHTML;
+                translateBtn.innerHTML = '⏳ Translating...';
+                translateBtn.disabled = true;
+
+                try {
+                    const response = await fetch('/api/translate', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            title: title,
+                            content: content,
+                            target_language: targetLang
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const err = await response.json();
+                        throw new Error(err.error || 'Translation failed');
+                    }
+
+                    const result = await response.json();
+                    
+                    document.getElementById('noteTitle').value = result.title;
+                    document.getElementById('noteContent').value = result.content;
+                    
+                    this.showMessage('Translation completed!', 'success');
+                    
+                    // Trigger auto-save or manual save might be needed if user wants to keep it
+                    // But usually user reviews before saving.
+                    
+                } catch (error) {
+                    this.showMessage(`Translation error: ${error.message}`, 'error');
+                } finally {
+                    translateBtn.innerHTML = originalText;
+                    translateBtn.disabled = false;
                 }
             }
 

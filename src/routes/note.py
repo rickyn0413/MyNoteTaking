@@ -2,8 +2,68 @@ from flask import Blueprint, jsonify, request
 from src.models.note import Note, db
 import json
 from datetime import datetime
+import g4f
 
 note_bp = Blueprint('note', __name__)
+
+@note_bp.route('/translate', methods=['POST'])
+def translate_note():
+    """Translate note title and content"""
+    try:
+        data = request.json
+        if not data:
+            return jsonify({'error': 'No data provided'}), 400
+            
+        title = data.get('title', '')
+        content = data.get('content', '')
+        target_lang = data.get('target_language', 'English')
+        
+        if not title and not content:
+            return jsonify({'error': 'No text to translate'}), 400
+
+        prompt = f"""
+        Translate the following note content to {target_lang}.
+        
+        Title:
+        {title}
+        
+        Content:
+        {content}
+        
+        Return the result in JSON format with keys 'title' and 'content'. 
+        Only return the JSON object, no other text.
+        """
+        
+        try:
+            response = g4f.ChatCompletion.create(
+                model=g4f.models.gpt_4,
+                messages=[{"role": "user", "content": prompt}],
+            )
+            
+            # Extract JSON from response (sometimes models add markdown code blocks)
+            result_text = response
+            if isinstance(response, str):
+                result_text = response
+            
+            # simple cleanup if markdown code blocks are present
+            if "```json" in result_text:
+                result_text = result_text.split("```json")[1].split("```")[0]
+            elif "```" in result_text:
+                result_text = result_text.split("```")[1].split("```")[0]
+                
+            translated_data = json.loads(result_text.strip())
+            
+            return jsonify({
+                'title': translated_data.get('title', title),
+                'content': translated_data.get('content', content)
+            })
+            
+        except Exception as e:
+            print(f"Translation error: {e}")
+            return jsonify({'error': 'Translation failed. Please try again.'}), 500
+            
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
 
 @note_bp.route('/notes', methods=['GET'])
 def get_notes():
