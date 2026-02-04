@@ -14,7 +14,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #ffd6e8 0%, #ff9acb 100%);
             min-height: 100vh;
             color: #333;
         }
@@ -89,7 +89,7 @@
         .new-note-btn {
             width: 100%;
             padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #ff9acb 0%, #ff66b2 100%);
             color: white;
             border: none;
             border-radius: 10px;
@@ -102,7 +102,7 @@
 
         .new-note-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 5px 15px rgba(255, 102, 178, 0.35);
         }
 
         .notes-list {
@@ -117,39 +117,57 @@
             margin-bottom: 10px;
             cursor: pointer;
             transition: all 0.3s ease;
-            background: #f8f9fa;
+            background: #fff0f6;
         }
 
         .note-item:hover {
-            border-color: #667eea;
+            border-color: #ff85c0;
             transform: translateX(5px);
         }
 
         .note-item.active {
-            border-color: #667eea;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-color: #ff66b2;
+            background: linear-gradient(135deg, rgba(255,102,178,0.10) 0%, rgba(255,77,166,0.08) 100%);
         }
 
         .note-title {
             font-weight: 600;
             font-size: 16px;
             margin-bottom: 5px;
-            color: #333;
+            color: #3a0833;
         }
 
         .note-preview {
             font-size: 14px;
-            color: #666;
+            color: #7a2a4a;
             line-height: 1.4;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .note-event-time {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .note-tags {
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .note-tag {
+            margin-right: 5px;
         }
 
         .note-date {
             font-size: 12px;
-            color: #999;
+            color: #b1557b;
             margin-top: 5px;
         }
 
@@ -168,6 +186,27 @@
         .editor-actions {
             display: flex;
             gap: 10px;
+            align-items: center;
+        }
+
+        .lang-select {
+            padding: 8px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 5px;
+            background: white;
+            transition: all 0.2s ease;
+        }
+
+        .lang-select:hover {
+            border-color: #667eea;
+        }
+
+        .lang-select:focus {
+            outline: none;
+            border-color: #667eea;
         }
 
         .btn {
@@ -180,23 +219,35 @@
             transition: all 0.2s ease;
         }
 
+        .btn-translate {
+            background: #e2e8f0;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-translate:hover {
+            background: #cbd5e0;
+        }
+
         .btn-save {
-            background: #28a745;
+            background: #ff6fa3;
             color: white;
         }
 
         .btn-save:hover {
-            background: #218838;
+            background: #ff4d8f;
             transform: translateY(-1px);
         }
 
         .btn-delete {
-            background: #dc3545;
+            background: #ff3b8f;
             color: white;
         }
 
         .btn-delete:hover {
-            background: #c82333;
+            background: #e03079;
             transform: translateY(-1px);
         }
 
@@ -214,7 +265,7 @@
         .form-input {
             width: 100%;
             padding: 12px 15px;
-            border: 2px solid #e1e5e9;
+            border: 2px solid #f6d6e3;
             border-radius: 10px;
             font-size: 16px;
             transition: border-color 0.3s ease;
@@ -222,14 +273,14 @@
 
         .form-input:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #ff66b2;
         }
 
         .form-textarea {
             width: 100%;
             min-height: 300px;
             padding: 15px;
-            border: 2px solid #e1e5e9;
+            border: 2px solid #f6d6e3;
             border-radius: 10px;
             font-size: 16px;
             font-family: inherit;
@@ -240,7 +291,7 @@
 
         .form-textarea:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #ff66b2;
         }
 
         .empty-state {
@@ -266,21 +317,21 @@
         }
 
         .error {
-            background: #f8d7da;
-            color: #721c24;
+            background: #ffe6f0;
+            color: #7a0b3a;
             padding: 12px 15px;
             border-radius: 8px;
             margin-bottom: 20px;
-            border: 1px solid #f5c6cb;
+            border: 1px solid #ffbcd9;
         }
 
         .success {
-            background: #d4edda;
-            color: #155724;
+            background: #ffdcec;
+            color: #63123b;
             padding: 12px 15px;
             border-radius: 8px;
             margin-bottom: 20px;
-            border: 1px solid #c3e6cb;
+            border: 1px solid #ffb3d0;
         }
 
         /* Responsive Design */
@@ -314,12 +365,12 @@
         }
 
         .notes-list::-webkit-scrollbar-thumb {
-            background: #667eea;
+            background: #ff66b2;
             border-radius: 3px;
         }
 
         .notes-list::-webkit-scrollbar-thumb:hover {
-            background: #5a6fd8;
+            background: #ff4d8f;
         }
     </style>
 </head>
@@ -344,6 +395,16 @@
                 <div class="editor-header">
                     <h2 class="editor-title" id="editorTitle">Select a note to edit</h2>
                     <div class="editor-actions" id="editorActions" style="display: none;">
+                        <select class="lang-select" id="langSelect">
+                            <option value="Chinese">Chinese</option>
+                            <option value="English">English</option>
+                            <option value="Spanish">Spanish</option>
+                            <option value="French">French</option>
+                            <option value="German">German</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Korean">Korean</option>
+                        </select>
+                        <button class="btn btn-translate" id="translateBtn">🌐 Translate</button>
                         <button class="btn btn-save" id="saveBtn">💾 Save</button>
                         <button class="btn btn-delete" id="deleteBtn">🗑️ Delete</button>
                     </div>
@@ -360,6 +421,22 @@
                     <div class="form-group">
                         <label class="form-label" for="noteContent">Content</label>
                         <textarea class="form-textarea" id="noteContent" placeholder="Start writing your note..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="noteTags">Tags</label>
+                        <input type="text" class="form-input" id="noteTags" placeholder="tag1, tag2 (comma separated)">
+                    </div>
+
+                    <div style="display: flex; gap: 20px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="noteEventStart">Event Start</label>
+                            <input type="datetime-local" class="form-input" id="noteEventStart">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="noteEventEnd">Event End</label>
+                            <input type="datetime-local" class="form-input" id="noteEventEnd">
+                        </div>
                     </div>
                 </div>
 
@@ -389,6 +466,7 @@
                 document.getElementById('newNoteBtn').addEventListener('click', () => this.createNewNote());
                 document.getElementById('saveBtn').addEventListener('click', () => this.saveNote());
                 document.getElementById('deleteBtn').addEventListener('click', () => this.deleteNote());
+                document.getElementById('translateBtn').addEventListener('click', () => this.translateNote());
                 document.getElementById('searchBox').addEventListener('input', (e) => this.searchNotes(e.target.value));
                 
                 // Auto-save on content change (debounced)
@@ -437,6 +515,19 @@
                          data-note-id="${note.id}" onclick="noteTaker.selectNote(${note.id})">
                         <div class="note-title">${this.escapeHtml(note.title || 'Untitled')}</div>
                         <div class="note-preview">${this.escapeHtml(note.content || 'No content')}</div>
+                        
+                        ${note.event_start_date ? `
+                        <div class="note-event-time">
+                            Today • ${this.formatEventDate(note.event_start_date)}
+                        </div>` : ''}
+                        
+                        ${note.tags && note.tags.length > 0 ? `
+                        <div class="note-tags">
+                            ${(Array.isArray(note.tags) ? note.tags : [note.tags]).map(tag => 
+                                `<span class="note-tag">#${this.escapeHtml(tag)}</span>`
+                            ).join(' ')}
+                        </div>` : ''}
+
                         <div class="note-date">${this.formatDate(note.updated_at)}</div>
                     </div>
                 `).join('');
@@ -452,6 +543,17 @@
                 
                 document.getElementById('noteTitle').value = note.title || '';
                 document.getElementById('noteContent').value = note.content || '';
+                
+                // Populate tags and dates
+                let tagsStr = '';
+                if (note.tags) {
+                    tagsStr = Array.isArray(note.tags) ? note.tags.join(', ') : note.tags;
+                }
+                document.getElementById('noteTags').value = tagsStr;
+                
+                document.getElementById('noteEventStart').value = note.event_start_date ? note.event_start_date.substring(0, 16) : '';
+                document.getElementById('noteEventEnd').value = note.event_end_date ? note.event_end_date.substring(0, 16) : '';
+                
                 document.getElementById('editorTitle').textContent = note.title || 'Untitled Note';
             }
 
@@ -467,6 +569,10 @@
                 this.showEditor();
                 document.getElementById('noteTitle').value = '';
                 document.getElementById('noteContent').value = '';
+                document.getElementById('noteTags').value = '';
+                document.getElementById('noteEventStart').value = '';
+                document.getElementById('noteEventEnd').value = '';
+                
                 document.getElementById('editorTitle').textContent = 'New Note';
                 document.getElementById('noteTitle').focus();
                 
@@ -479,7 +585,15 @@
             showEditor() {
                 document.getElementById('emptyState').style.display = 'none';
                 document.getElementById('editorForm').style.display = 'block';
-                document.getElementById('editorActions').style.display = 'flex';
+                const editorActions = document.getElementById('editorActions');
+                const deleteBtn = document.getElementById('deleteBtn');
+                editorActions.style.display = 'flex';
+                // 若為尚未儲存的新筆記（沒有 id），隱藏刪除按鈕
+                if (!this.currentNote || !this.currentNote.id) {
+                    deleteBtn.style.display = 'none';
+                } else {
+                    deleteBtn.style.display = 'inline-block';
+                }
             }
 
             hideEditor() {
@@ -495,6 +609,9 @@
 
                 const title = document.getElementById('noteTitle').value.trim();
                 const content = document.getElementById('noteContent').value.trim();
+                const tags = document.getElementById('noteTags').value.trim();
+                const eventStart = document.getElementById('noteEventStart').value;
+                const eventEnd = document.getElementById('noteEventEnd').value;
 
                 if (!title && !content) {
                     if (!isAutoSave) {
@@ -506,7 +623,10 @@
                 try {
                     const noteData = {
                         title: title || 'Untitled',
-                        content: content
+                        content: content,
+                        tags: tags,
+                        event_start_date: eventStart || null,
+                        event_end_date: eventEnd || null
                     };
 
                     let response;
@@ -541,6 +661,8 @@
                     
                     this.renderNotesList();
                     document.getElementById('editorTitle').textContent = savedNote.title;
+                    // 新儲存的筆記已有 id，顯示刪除按鈕
+                    document.getElementById('deleteBtn').style.display = 'inline-block';
                     
                     if (!isAutoSave) {
                         this.showMessage('Note saved successfully!', 'success');
@@ -569,6 +691,56 @@
                     this.showMessage('Note deleted successfully!', 'success');
                 } catch (error) {
                     this.showMessage(`Error deleting note: ${error.message}`, 'error');
+                }
+            }
+
+            async translateNote() {
+                const title = document.getElementById('noteTitle').value.trim();
+                const content = document.getElementById('noteContent').value.trim();
+                const targetLang = document.getElementById('langSelect').value;
+
+                if (!title && !content) {
+                    this.showMessage('Nothing to translate', 'error');
+                    return;
+                }
+
+                this.showMessage('Translating... This may take a moment.', 'loading');
+                const translateBtn = document.getElementById('translateBtn');
+                const originalText = translateBtn.innerHTML;
+                translateBtn.innerHTML = '⏳ Translating...';
+                translateBtn.disabled = true;
+
+                try {
+                    const response = await fetch('/api/translate', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            title: title,
+                            content: content,
+                            target_language: targetLang
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const err = await response.json();
+                        throw new Error(err.error || 'Translation failed');
+                    }
+
+                    const result = await response.json();
+                    
+                    document.getElementById('noteTitle').value = result.title;
+                    document.getElementById('noteContent').value = result.content;
+                    
+                    this.showMessage('Translation completed!', 'success');
+                    
+                    // Trigger auto-save or manual save might be needed if user wants to keep it
+                    // But usually user reviews before saving.
+                    
+                } catch (error) {
+                    this.showMessage(`Translation error: ${error.message}`, 'error');
+                } finally {
+                    translateBtn.innerHTML = originalText;
+                    translateBtn.disabled = false;
                 }
             }
 
@@ -629,6 +801,17 @@
                 } else {
                     return date.toLocaleDateString();
                 }
+            }
+
+            formatEventDate(dateString) {
+                 if(!dateString) return '';
+                 const date = new Date(dateString);
+                 // Format: YYYY-MM-DD HH:MM
+                 return date.getFullYear() + '-' + 
+                        String(date.getMonth() + 1).padStart(2, '0') + '-' + 
+                        String(date.getDate()).padStart(2, '0') + ' ' + 
+                        String(date.getHours()).padStart(2, '0') + ':' + 
+                        String(date.getMinutes()).padStart(2, '0');
             }
         }
 
